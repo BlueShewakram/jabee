@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             xmlns:models="clr-namespace:JollibeeApp.Models"
+             x:Class="JollibeeApp.Views.CartPage"
+             x:DataType="vm:CartViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Navigation Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="15,10"
+                Shadow="{x:Null}">
+            <Grid ColumnDefinitions="40, *, 80">
+                <Button Grid.Column="0"
+                        Text="⬅️"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Gray900}"
+                        FontSize="18"
+                        Padding="0"/>
+                
+                <Label Grid.Column="1"
+                       Text="My Basket"
+                       TextColor="{StaticResource Gray900}"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"/>
+
+                <Button Grid.Column="2"
+                        Text="Clear All"
+                        Command="{Binding ClearCartCommand}"
+                        IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        FontSize="13"
+                        FontAttributes="Bold"
+                        Padding="0"
+                        HorizontalOptions="End"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Body Area -->
+        <Grid Grid.Row="1">
+            
+            <!-- Empty State View -->
+            <VerticalStackLayout IsVisible="{Binding IsEmpty}"
+                                 Spacing="15"
+                                 VerticalOptions="Center"
+                                 HorizontalOptions="Center"
+                                 Padding="30">
+                <Label Text="🍽️" FontSize="70" HorizontalOptions="Center"/>
+                <Label Text="Your basket is empty!"
+                       TextColor="{StaticResource Gray900}"
+                       FontSize="20"
+                       FontAttributes="Bold"
+                       HorizontalOptions="Center"/>
+                <Label Text="Add some delicious Chickenjoy or Yumburgers to start your feast!"
+                       TextColor="{StaticResource Gray500}"
+                       FontSize="14"
+                       HorizontalTextAlignment="Center"
+                       HorizontalOptions="Center"/>
+                <Button Text="Order Now"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontAttributes="Bold"
+                        CornerRadius="20"
+                        HeightRequest="44"
+                        WidthRequest="160"
+                        Margin="0,15,0,0"/>
+            </VerticalStackLayout>
+
+            <!-- Populated Cart View -->
+            <Grid IsVisible="{Binding IsEmpty, Converter={StaticResource InvertedBoolConverter}}"
+                  RowDefinitions="*, Auto"
+                  Padding="15,15,15,0">
+                
+                <!-- Items list -->
+                <CollectionView Grid.Row="0"
+                                ItemsSource="{Binding CartItems}">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:CartItem">
+                            <!-- SwipeView enables native swipe gesture to delete items -->
+                            <SwipeView>
+                                <SwipeView.RightItems>
+                                    <SwipeItems>
+                                        <SwipeItem Text="Delete"
+                                                   BackgroundColor="{StaticResource Primary}"
+                                                   Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=RemoveItemCommand}"
+                                                   CommandParameter="{Binding .}"/>
+                                    </SwipeItems>
+                                </SwipeView.RightItems>
+
+                                <Border StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="1"
+                                        Stroke="{StaticResource Gray100}"
+                                        BackgroundColor="White"
+                                        Padding="10">
+                                    <Grid ColumnDefinitions="60, *, Auto" ColumnSpacing="12">
+                                        <!-- Item image -->
+                                        <Border Grid.Column="0" StrokeShape="RoundRectangle 8" StrokeThickness="0" HeightRequest="60" WidthRequest="60">
+                                            <Image Source="{Binding Food.Image}" Aspect="AspectFill"/>
+                                        </Border>
+
+                                        <!-- Details -->
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="{Binding Food.Name}" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                            <Label Text="{Binding Food.Price, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                                            <Label Text="{Binding Subtotal, StringFormat='Subtotal: ₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="13" FontAttributes="Bold"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- Increment/Decrement Controls -->
+                                        <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                                            <Button Text="➖"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=DecreaseQuantityCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="{StaticResource Tertiary}"
+                                                    TextColor="{StaticResource Gray900}"
+                                                    WidthRequest="32"
+                                                    HeightRequest="32"
+                                                    CornerRadius="16"
+                                                    Padding="0"
+                                                    FontSize="10"/>
+
+                                            <Label Text="{Binding Quantity}"
+                                                   TextColor="{StaticResource Gray900}"
+                                                   FontSize="14"
+                                                   FontAttributes="Bold"
+                                                   VerticalOptions="Center"
+                                                   WidthRequest="24"
+                                                   HorizontalTextAlignment="Center"/>
+
+                                            <Button Text="➕"
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:CartViewModel}}, Path=IncreaseQuantityCommand}"
+                                                    CommandParameter="{Binding .}"
+                                                    BackgroundColor="{StaticResource Secondary}"
+                                                    TextColor="{StaticResource PrimaryDark}"
+                                                    WidthRequest="32"
+                                                    HeightRequest="32"
+                                                    CornerRadius="16"
+                                                    Padding="0"
+                                                    FontSize="10"/>
+                                        </HorizontalStackLayout>
+                                    </Grid>
+                                </Border>
+                            </SwipeView>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+
+                <!-- Totals Breakdown & Checkout Card -->
+                <Border Grid.Row="1"
+                        StrokeShape="RoundRectangle 16,16,0,0"
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="20"
+                        Margin="-15,0">
+                    <VerticalStackLayout Spacing="12">
+                        <!-- Subtotal -->
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Items Subtotal" TextColor="{StaticResource Gray600}" FontSize="14"/>
+                            <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                        </Grid>
+
+                        <!-- Delivery fee -->
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Delivery Fee" TextColor="{StaticResource Gray600}" FontSize="14"/>
+                            <Label Grid.Column="1" Text="{Binding DeliveryFee, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                        </Grid>
+                        
+                        <BoxView Color="{StaticResource Gray100}" HeightRequest="1" Margin="0,4"/>
+
+                        <!-- Total -->
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="Total Amount" TextColor="{StaticResource Gray900}" FontSize="16" FontAttributes="Bold"/>
+                            <Label Grid.Column="1" Text="{Binding GrandTotal, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="18" FontAttributes="Bold"/>
+                        </Grid>
+
+                        <!-- Proceed Button -->
+                        <Button Text="Proceed to Checkout"
+                                Command="{Binding CheckoutCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                FontAttributes="Bold"
+                                FontSize="16"
+                                HeightRequest="52"
+                                CornerRadius="26"
+                                Margin="0,8,0,0"/>
+                    </VerticalStackLayout>
+                </Border>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>

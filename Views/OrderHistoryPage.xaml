@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             xmlns:models="clr-namespace:JollibeeApp.Models"
+             x:Class="JollibeeApp.Views.OrderHistoryPage"
+             x:DataType="vm:OrderHistoryViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Navigation Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="15,10"
+                Shadow="{x:Null}">
+            <Grid ColumnDefinitions="40, *">
+                <Button Grid.Column="0"
+                        Text="⬅️"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Gray900}"
+                        FontSize="18"
+                        Padding="0"/>
+                
+                <Label Grid.Column="1"
+                       Text="My Order History"
+                       TextColor="{StaticResource Gray900}"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="-40,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- History Body -->
+        <Grid Grid.Row="1">
+            <RefreshView IsRefreshing="{Binding IsBusy}" Command="{Binding RefreshOrdersCommand}">
+                <CollectionView ItemsSource="{Binding Orders}" EmptyView="No orders placed yet. Start ordering today!">
+                    <CollectionView.ItemsLayout>
+                        <LinearItemsLayout Orientation="Vertical" ItemSpacing="12"/>
+                    </CollectionView.ItemsLayout>
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="models:Order">
+                            <Border StrokeShape="RoundRectangle 12"
+                                    StrokeThickness="1"
+                                    Stroke="{StaticResource Gray100}"
+                                    BackgroundColor="White"
+                                    Padding="15"
+                                    Margin="15,4">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Command="{Binding Source={RelativeSource AncestorType={x:Type vm:OrderHistoryViewModel}}, Path=GoToTrackingCommand}" CommandParameter="{Binding .}"/>
+                                </Border.GestureRecognizers>
+                                
+                                <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="10">
+                                    <!-- Row 0: ID and Status Badge -->
+                                    <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                            <Label Text="{Binding Id, StringFormat='Order #{0}'}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                                            <Label Text="{Binding CreatedAt}" TextColor="{StaticResource Gray400}" FontSize="11"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- Custom Styled Status Badge using pure native DataTriggers -->
+                                        <Border Grid.Column="1"
+                                                StrokeShape="RoundRectangle 6"
+                                                StrokeThickness="0"
+                                                Padding="8,4"
+                                                VerticalOptions="Center">
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="BackgroundColor" Value="#F5F5F5"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding Status}" Value="waiting">
+                                                            <Setter Property="BackgroundColor" Value="#FFF3E0"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding Status}" Value="preparing">
+                                                            <Setter Property="BackgroundColor" Value="#FFEBEE"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding Status}" Value="picked_up">
+                                                            <Setter Property="BackgroundColor" Value="#F3E5F5"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding Status}" Value="on_the_way">
+                                                            <Setter Property="BackgroundColor" Value="#E3F2FD"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding Status}" Value="delivered">
+                                                            <Setter Property="BackgroundColor" Value="#E8F5E9"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+
+                                            <Label Text="{Binding Status}" 
+                                                   FontSize="11" 
+                                                   FontAttributes="Bold"
+                                                   HorizontalOptions="Center"
+                                                   VerticalOptions="Center">
+                                                <Label.Style>
+                                                    <Style TargetType="Label">
+                                                        <Setter Property="TextColor" Value="{StaticResource Gray600}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="waiting">
+                                                                <Setter Property="TextColor" Value="#E65100"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="preparing">
+                                                                <Setter Property="TextColor" Value="#C62828"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="picked_up">
+                                                                <Setter Property="TextColor" Value="#4A148C"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="on_the_way">
+                                                                <Setter Property="TextColor" Value="#0D47A1"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding Status}" Value="delivered">
+                                                                <Setter Property="TextColor" Value="#1B5E20"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Label.Style>
+                                            </Label>
+                                        </Border>
+                                    </Grid>
+
+                                    <BoxView Grid.Row="1" Color="{StaticResource Gray100}" HeightRequest="1"/>
+
+                                    <!-- Row 2: Price and Navigation Hint -->
+                                    <Grid Grid.Row="2" ColumnDefinitions="*, Auto">
+                                        <VerticalStackLayout Grid.Column="0" Spacing="2">
+                                            <Label Text="Total Amount Bill" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                                            <Label Text="{Binding TotalPrice, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="16" FontAttributes="Bold"/>
+                                        </VerticalStackLayout>
+
+                                        <Label Grid.Column="1" 
+                                               Text="Track Order ➡️" 
+                                               TextColor="{StaticResource Primary}" 
+                                               FontSize="13" 
+                                               FontAttributes="Bold" 
+                                               VerticalOptions="Center"/>
+                                    </Grid>
+                                </Grid>
+                            </Border>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+        </Grid>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,289 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             xmlns:models="clr-namespace:JollibeeApp.Models"
+             x:Class="JollibeeApp.Views.HomePage"
+             x:DataType="vm:HomeViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Red Branding Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="{StaticResource Primary}"
+                Padding="20,15"
+                StrokeShape="RoundRectangle 0,0,16,16">
+            
+            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" RowSpacing="5">
+                <!-- User Greeting -->
+                <HorizontalStackLayout Grid.Row="0" Grid.Column="0" Spacing="5" VerticalOptions="Center">
+                    <Label Text="Hello," TextColor="#FFD2D6" FontSize="16"/>
+                    <Label Text="{Binding UserName}" TextColor="White" FontSize="16" FontAttributes="Bold"/>
+                </HorizontalStackLayout>
+
+                <Label Grid.Row="1" Grid.Column="0" 
+                       Text="Ready for Jollibee?" 
+                       TextColor="White" 
+                       FontSize="22" 
+                       FontAttributes="Bold"/>
+
+                <!-- Profile and Order History Action Buttons -->
+                <HorizontalStackLayout Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" Spacing="12" VerticalOptions="Center">
+                    <Button Text="📜" 
+                            Command="{Binding GoToHistoryCommand}"
+                            BackgroundColor="#30FFFFFF" 
+                            TextColor="White"
+                            WidthRequest="44" 
+                            HeightRequest="44" 
+                            CornerRadius="22"
+                            Padding="0"
+                            FontSize="18"/>
+                    
+                    <Button Text="👤" 
+                            Command="{Binding GoToProfileCommand}"
+                            BackgroundColor="{StaticResource Secondary}" 
+                            TextColor="{StaticResource PrimaryDark}"
+                            WidthRequest="44" 
+                            HeightRequest="44" 
+                            CornerRadius="22"
+                            Padding="0"
+                            FontSize="18"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+
+        <!-- Main Body ScrollView -->
+        <Grid Grid.Row="1">
+            <ScrollView>
+                <VerticalStackLayout Spacing="20" Padding="15,15,15,80">
+                    
+                    <!-- Search Box -->
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1.5"
+                            Stroke="{StaticResource Gray300}"
+                            BackgroundColor="White"
+                            Padding="12,2">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Label Grid.Column="0" Text="🔍" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0"/>
+                            <Entry Grid.Column="1"
+                                   Text="{Binding SearchQuery}"
+                                   Placeholder="Search food items (e.g. Chickenjoy)..."
+                                   TextColor="{StaticResource Gray900}"
+                                   ReturnType="Search"
+                                   Completed="OnSearchCompleted"/>
+                            <Button Grid.Column="2" 
+                                    Text="Search" 
+                                    Command="{Binding SearchCommand}"
+                                    BackgroundColor="{StaticResource Primary}" 
+                                    TextColor="White" 
+                                    FontAttributes="Bold"
+                                    HeightRequest="36"
+                                    CornerRadius="8"
+                                    Padding="15,0"
+                                    Margin="0,2"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Branch Selector Picker -->
+                    <VerticalStackLayout Spacing="5">
+                        <Label Text="Select Jollibee Branch" FontSize="13" FontAttributes="Bold" TextColor="{StaticResource Gray500}"/>
+                        <Border StrokeShape="RoundRectangle 12"
+                                StrokeThickness="1.5"
+                                Stroke="{StaticResource Gray300}"
+                                BackgroundColor="White"
+                                Padding="12,2">
+                            <Grid ColumnDefinitions="Auto, *, Auto">
+                                <Label Grid.Column="0" Text="📍" FontSize="16" VerticalOptions="Center" Margin="0,0,10,0"/>
+                                <Picker Grid.Column="1"
+                                        Title="Select Jollibee Branch"
+                                        ItemsSource="{Binding Branches}"
+                                        SelectedItem="{Binding SelectedBranch}"
+                                        ItemDisplayBinding="{Binding Name}"
+                                        x:DataType="{x:Null}"
+                                        TextColor="{StaticResource Gray900}"
+                                        FontSize="15"
+                                        VerticalOptions="Center"/>
+                                <Label Grid.Column="2" Text="▼" FontSize="11" TextColor="{StaticResource Gray400}" VerticalOptions="Center"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Selected Branch Details Bar -->
+                        <HorizontalStackLayout Spacing="15" HorizontalOptions="Center" Margin="0,5,0,0">
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="⭐" TextColor="{StaticResource Secondary}" FontSize="13" VerticalOptions="Center"/>
+                                <Label Text="{Binding SelectedBranch.Rating}" TextColor="{StaticResource Gray700}" FontSize="13" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="🛵" TextColor="{StaticResource Gray500}" FontSize="13" VerticalOptions="Center"/>
+                                <Label Text="{Binding SelectedBranch.DeliveryFee, StringFormat='₱{0:0}'}" TextColor="{StaticResource Gray700}" FontSize="13" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                            <HorizontalStackLayout Spacing="4">
+                                <Label Text="⏱️" TextColor="{StaticResource Gray500}" FontSize="13" VerticalOptions="Center"/>
+                                <Label Text="{Binding SelectedBranch.DeliveryTime}" TextColor="{StaticResource Gray700}" FontSize="13" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </HorizontalStackLayout>
+                    </VerticalStackLayout>
+
+                    <!-- Promo Banner Slider (Static Beautiful Representation) -->
+                    <Border StrokeShape="RoundRectangle 16"
+                            StrokeThickness="0"
+                            BackgroundColor="#FFF8E1"
+                            Padding="15,15"
+                            HeightRequest="130">
+                        <Grid ColumnDefinitions="*, 90">
+                            <VerticalStackLayout Grid.Column="0" Spacing="4" VerticalOptions="Center">
+                                <Border BackgroundColor="{StaticResource Primary}" StrokeThickness="0" Padding="6,2" HorizontalOptions="Start" StrokeShape="RoundRectangle 4">
+                                    <Label Text="LIMITED OFFER" TextColor="White" FontSize="10" FontAttributes="Bold"/>
+                                </Border>
+                                <Label Text="20% OFF Chickenjoy!" TextColor="{StaticResource PrimaryDark}" FontSize="20" FontAttributes="Bold"/>
+                                <Label Text="Use promo code JOLLYNEW on checkout." TextColor="{StaticResource Gray600}" FontSize="12"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="1" Text="🍗" FontSize="70" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Category Chips -->
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="Explore Menu" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+                        
+                        <ScrollView Orientation="Horizontal" HorizontalScrollBarVisibility="Never">
+                            <HorizontalStackLayout BindableLayout.ItemsSource="{Binding Categories}">
+                                <BindableLayout.ItemTemplate>
+                                    <DataTemplate x:DataType="vm:CategoryItem">
+                                        <Border HeightRequest="38"
+                                                StrokeShape="RoundRectangle 19"
+                                                StrokeThickness="1"
+                                                Margin="0,0,10,0"
+                                                Padding="15,0">
+                                            <Border.GestureRecognizers>
+                                                <TapGestureRecognizer 
+                                                    Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=SelectCategoryCommand}"
+                                                    CommandParameter="{Binding .}"/>
+                                            </Border.GestureRecognizers>
+                                            <Border.Style>
+                                                <Style TargetType="Border">
+                                                    <Setter Property="BackgroundColor" Value="White"/>
+                                                    <Setter Property="Stroke" Value="{StaticResource Gray300}"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger TargetType="Border" Binding="{Binding IsSelected}" Value="True">
+                                                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}"/>
+                                                            <Setter Property="Stroke" Value="{StaticResource Primary}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Border.Style>
+
+                                            <Label Text="{Binding DisplayName}" 
+                                                   VerticalOptions="Center" 
+                                                   FontSize="13" 
+                                                   FontAttributes="Bold">
+                                                <Label.Style>
+                                                    <Style TargetType="Label">
+                                                        <Setter Property="TextColor" Value="{StaticResource Gray600}"/>
+                                                        <Style.Triggers>
+                                                            <DataTrigger TargetType="Label" Binding="{Binding IsSelected}" Value="True">
+                                                                <Setter Property="TextColor" Value="White"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Label.Style>
+                                            </Label>
+                                        </Border>
+                                    </DataTemplate>
+                                </BindableLayout.ItemTemplate>
+                            </HorizontalStackLayout>
+                        </ScrollView>
+                    </VerticalStackLayout>
+
+                    <!-- Menu List Header -->
+                    <Label Text="Jollibee Menu 🍗" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+
+                    <!-- Food Items List (BindableLayout avoids ScrollView-nesting bugs) -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding MenuItems}" Spacing="12">
+                        <BindableLayout.EmptyView>
+                            <Label Text="No menu items found." TextColor="{StaticResource Gray500}" FontSize="14" HorizontalOptions="Center" Margin="0,20"/>
+                        </BindableLayout.EmptyView>
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:FoodItem">
+                                <Border StrokeShape="RoundRectangle 12"
+                                        StrokeThickness="1"
+                                        Stroke="{StaticResource Gray100}"
+                                        BackgroundColor="White"
+                                        Padding="10">
+                                    <Grid ColumnDefinitions="80, *, Auto" ColumnSpacing="15">
+                                        <!-- Food Image -->
+                                        <Border Grid.Column="0" StrokeShape="RoundRectangle 10" StrokeThickness="0" HeightRequest="80" WidthRequest="80">
+                                            <Image Source="{Binding Image}" Aspect="AspectFill"/>
+                                        </Border>
+
+                                        <!-- Name & Description -->
+                                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                                            <Label Text="{Binding Description}" TextColor="{StaticResource Gray500}" FontSize="12" MaxLines="2" LineBreakMode="TailTruncation"/>
+                                            <Label Text="{Binding Price, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="15" FontAttributes="Bold"/>
+                                        </VerticalStackLayout>
+
+                                        <!-- Add to Cart Button -->
+                                        <Button Grid.Column="2"
+                                                Text="➕"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:HomeViewModel}}, Path=AddToCartCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource Secondary}"
+                                                TextColor="{StaticResource PrimaryDark}"
+                                                FontAttributes="Bold"
+                                                FontSize="15"
+                                                WidthRequest="44"
+                                                HeightRequest="44"
+                                                CornerRadius="22"
+                                                Padding="0"
+                                                VerticalOptions="Center"/>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Refresh indicator overlay -->
+            <ActivityIndicator IsRunning="{Binding IsBusy}" 
+                               Color="{StaticResource Primary}" 
+                               WidthRequest="40" 
+                               HeightRequest="40"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center"/>
+        </Grid>
+
+        <!-- Floating Red Checkout Card -->
+        <Border Grid.Row="1"
+                IsVisible="{Binding IsCartVisible}"
+                StrokeShape="RoundRectangle 24"
+                StrokeThickness="0"
+                BackgroundColor="{StaticResource Primary}"
+                Padding="20,12"
+                Margin="15,0,15,15"
+                HeightRequest="56"
+                VerticalOptions="End"
+                Shadow="{x:Null}">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Command="{Binding GoToCartCommand}"/>
+            </Border.GestureRecognizers>
+            
+            <Grid ColumnDefinitions="*, Auto">
+                <HorizontalStackLayout Grid.Column="0" Spacing="10" VerticalOptions="Center">
+                    <Border BackgroundColor="{StaticResource Secondary}" StrokeThickness="0" Padding="8,2" StrokeShape="RoundRectangle 12">
+                        <Label Text="{Binding CartCount}" TextColor="{StaticResource PrimaryDark}" FontAttributes="Bold" FontSize="12"/>
+                    </Border>
+                    <Label Text="View your cart basket" TextColor="White" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+                <HorizontalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                    <Label Text="{Binding CartTotal, StringFormat='₱{0:0.00}'}" TextColor="White" FontAttributes="Bold" FontSize="14" VerticalOptions="Center"/>
+                    <Label Text="➡️" TextColor="White" FontSize="14" VerticalOptions="Center"/>
+                </HorizontalStackLayout>
+            </Grid>
+        </Border>
+    </Grid>
+</ContentPage>

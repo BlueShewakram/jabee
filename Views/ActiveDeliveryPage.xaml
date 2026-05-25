@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.ActiveDeliveryPage"
+             x:DataType="vm:ActiveDeliveryViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Header -->
+        <Border Grid.Row="0" StrokeThickness="0" BackgroundColor="{StaticResource Primary}" Padding="20,15"
+                StrokeShape="RoundRectangle 0,0,16,16">
+            <Grid ColumnDefinitions="40, *">
+                <Button Grid.Column="0" Text="Back" Command="{Binding GoBackCommand}"
+                        BackgroundColor="#30FFFFFF" TextColor="White"
+                        WidthRequest="40" HeightRequest="40" CornerRadius="20" Padding="0" FontSize="11"/>
+                <Label Grid.Column="1" Text="Active Delivery" TextColor="White" FontSize="20" FontAttributes="Bold"
+                       VerticalOptions="Center" Margin="15,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Body -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="16" Padding="15,15,15,30">
+
+                <!-- Order Info Card -->
+                <Border StrokeShape="RoundRectangle 14" StrokeThickness="0" BackgroundColor="White" Padding="18">
+                    <Grid RowDefinitions="Auto, Auto, Auto, Auto, Auto, Auto" RowSpacing="10">
+                        
+                        <!-- Row 0: Order ID + Status Badge -->
+                        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="{Binding Order.Id, StringFormat='Order #{0}'}"
+                                   TextColor="{StaticResource Gray900}" FontSize="17" FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 8" StrokeThickness="0"
+                                    BackgroundColor="{StaticResource Secondary}" Padding="10,4">
+                                <Label Text="{Binding Order.Status}" TextColor="{StaticResource PrimaryDark}"
+                                       FontSize="11" FontAttributes="Bold"/>
+                            </Border>
+                        </Grid>
+
+                        <!-- Row 1: Divider -->
+                        <BoxView Grid.Row="1" Color="{StaticResource Gray100}" HeightRequest="1"/>
+
+                        <!-- Row 2: Customer Name -->
+                        <Grid Grid.Row="2" ColumnDefinitions="75, *" MinimumHeightRequest="24">
+                            <Label Grid.Column="0" Text="Customer:" TextColor="{StaticResource Primary}" FontSize="13" 
+                                   FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Order.CustomerName}" TextColor="{StaticResource Gray900}"
+                                   FontSize="14" FontAttributes="Bold" VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Row 3: Address -->
+                        <Grid Grid.Row="3" ColumnDefinitions="75, *" MinimumHeightRequest="24">
+                            <Label Grid.Column="0" Text="Address:" TextColor="#FF9800" FontSize="13" 
+                                   FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Order.DeliveryAddress}" TextColor="{StaticResource Gray600}"
+                                   FontSize="13" VerticalOptions="Center" MaxLines="2" LineBreakMode="TailTruncation"/>
+                        </Grid>
+
+                        <!-- Row 4: Phone -->
+                        <Grid Grid.Row="4" ColumnDefinitions="75, *" MinimumHeightRequest="24">
+                            <Label Grid.Column="0" Text="Phone:" TextColor="#4CAF50" FontSize="13" 
+                                   FontAttributes="Bold" VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Order.CustomerPhone}" TextColor="{StaticResource Gray600}"
+                                   FontSize="13" VerticalOptions="Center"/>
+                        </Grid>
+
+                        <!-- Row 5: Total Bill -->
+                        <Grid Grid.Row="5" ColumnDefinitions="*, Auto" MinimumHeightRequest="28">
+                            <Label Grid.Column="0" Text="Total Bill" TextColor="{StaticResource Gray600}" FontSize="13"
+                                   VerticalOptions="Center"/>
+                            <Label Grid.Column="1" Text="{Binding Order.TotalPrice, StringFormat='₱{0:0.00}'}"
+                                   TextColor="{StaticResource Primary}" FontSize="16" FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                        </Grid>
+                    </Grid>
+                </Border>
+
+                <!-- Order Items Summary Card -->
+                <Border StrokeShape="RoundRectangle 14" StrokeThickness="0" BackgroundColor="White" Padding="18">
+                    <Grid RowDefinitions="Auto, Auto" RowSpacing="8">
+                        <Label Grid.Row="0" Text="Package Contents" TextColor="{StaticResource Gray900}" 
+                               FontSize="15" FontAttributes="Bold"/>
+                        <Label Grid.Row="1" Text="{Binding Order.Items.Count, StringFormat='{0} item(s) in this delivery'}"
+                               TextColor="{StaticResource Gray500}" FontSize="13"/>
+                    </Grid>
+                </Border>
+
+                <!-- Simulation HUD -->
+                <Border StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="#212121" Padding="15"
+                        IsVisible="{Binding IsSimulationActive}">
+                    <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="8">
+                        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="LIVE SIMULATION" TextColor="#FFC107" FontSize="11" FontAttributes="Bold"
+                                   VerticalOptions="Center"/>
+                            <Grid Grid.Column="1" ColumnDefinitions="Auto, Auto" ColumnSpacing="5">
+                                <Ellipse Grid.Column="0" WidthRequest="8" HeightRequest="8" Fill="#4CAF50" VerticalOptions="Center"/>
+                                <Label Grid.Column="1" Text="TRANSMITTING" TextColor="#4CAF50" FontSize="10" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </Grid>
+                        </Grid>
+                        <Grid Grid.Row="1" ColumnDefinitions="*, *" ColumnSpacing="10">
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 6" BackgroundColor="#2D2D2D" StrokeThickness="0" Padding="8">
+                                <Grid RowDefinitions="Auto, Auto" RowSpacing="2">
+                                    <Label Grid.Row="0" Text="LAT" TextColor="{StaticResource Gray400}" FontSize="9" FontAttributes="Bold"/>
+                                    <Label Grid.Row="1" Text="{Binding Order.Latitude, StringFormat='{0:0.0000}'}" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </Grid>
+                            </Border>
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 6" BackgroundColor="#2D2D2D" StrokeThickness="0" Padding="8">
+                                <Grid RowDefinitions="Auto, Auto" RowSpacing="2">
+                                    <Label Grid.Row="0" Text="LNG" TextColor="{StaticResource Gray400}" FontSize="9" FontAttributes="Bold"/>
+                                    <Label Grid.Row="1" Text="{Binding Order.Longitude, StringFormat='{0:0.0000}'}" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </Grid>
+                            </Border>
+                        </Grid>
+                        <ProgressBar Grid.Row="2" Progress="{Binding Order.DistanceProgress}" ProgressColor="{StaticResource Secondary}" HeightRequest="4"/>
+                    </Grid>
+                </Border>
+
+                <!-- Horizontal Route Track -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="120"
+                        IsVisible="{Binding IsSimulationActive}">
+                    <Grid RowDefinitions="*, Auto" RowSpacing="10">
+                        <Grid Grid.Row="0" VerticalOptions="Center" Margin="10,0">
+                            <!-- Background line -->
+                            <BoxView HeightRequest="4" Color="{StaticResource Tertiary}" VerticalOptions="Center" CornerRadius="2"/>
+                            
+                            <!-- Completed line -->
+                            <ProgressBar Progress="{Binding Order.DistanceProgress}" 
+                                         ProgressColor="{StaticResource Secondary}" 
+                                         VerticalOptions="Center"
+                                         HeightRequest="4"/>
+
+                            <!-- Nodes -->
+                            <Grid ColumnDefinitions="*, *">
+                                <!-- Kitchen Node -->
+                                <Border Grid.Column="0" HorizontalOptions="Start" WidthRequest="32" HeightRequest="32" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Primary}" StrokeThickness="0">
+                                    <Label Text="J" FontSize="14" TextColor="White" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                
+                                <!-- Home Node -->
+                                <Border Grid.Column="1" HorizontalOptions="End" WidthRequest="32" HeightRequest="32" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Secondary}" StrokeThickness="0">
+                                    <Label Text="H" FontSize="14" TextColor="{StaticResource PrimaryDark}" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        
+                        <Label Grid.Row="1" 
+                               Text="Simulated Delivery Journey Track" 
+                               TextColor="{StaticResource Gray500}" 
+                               FontSize="11" 
+                               HorizontalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Error Banner -->
+                <Border StrokeShape="RoundRectangle 8" BackgroundColor="#FFEBEE" StrokeThickness="0" Padding="12"
+                        IsVisible="{Binding HasErrorMessage}">
+                    <Label Text="{Binding ErrorMessage}" TextColor="{StaticResource Primary}" FontSize="13"
+                           FontAttributes="Bold" HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <!-- Status Update Buttons -->
+                <Label Text="Update Delivery Status" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+
+                <Button Text="Mark as Picked Up"
+                        Command="{Binding UpdateStatusCommand}" CommandParameter="picked_up"
+                        IsVisible="{Binding CanPickUp}"
+                        BackgroundColor="#FF9800" TextColor="White" FontAttributes="Bold"
+                        HeightRequest="52" CornerRadius="12" FontSize="15"/>
+
+                <Button Text="Start Delivery (Simulate Tracking)"
+                        Command="{Binding UpdateStatusCommand}" CommandParameter="on_the_way"
+                        IsVisible="{Binding CanStartDelivery}"
+                        BackgroundColor="#2196F3" TextColor="White" FontAttributes="Bold"
+                        HeightRequest="52" CornerRadius="12" FontSize="15"/>
+
+                <Button Text="Mark as Delivered"
+                        Command="{Binding UpdateStatusCommand}" CommandParameter="delivered"
+                        IsVisible="{Binding CanCompleteDelivery}"
+                        BackgroundColor="#4CAF50" TextColor="White" FontAttributes="Bold"
+                        HeightRequest="52" CornerRadius="12" FontSize="15"/>
+
+                <!-- Loading indicator -->
+                <ActivityIndicator IsRunning="{Binding IsBusy}" Color="{StaticResource Primary}"
+                                   WidthRequest="40" HeightRequest="40" HorizontalOptions="Center"
+                                   IsVisible="{Binding IsBusy}"/>
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

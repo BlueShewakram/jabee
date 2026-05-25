@@ -1,0 +1,246 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             xmlns:models="clr-namespace:JollibeeApp.Models"
+             x:Class="JollibeeApp.Views.RiderDashboardPage"
+             x:DataType="vm:RiderDashboardViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Branding Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="{StaticResource Primary}"
+                Padding="20,15"
+                StrokeShape="RoundRectangle 0,0,16,16">
+            
+            <Grid ColumnDefinitions="*, Auto" RowDefinitions="Auto, Auto" RowSpacing="5">
+                <Grid Grid.Row="0" Grid.Column="0" ColumnDefinitions="Auto, Auto" ColumnSpacing="5" VerticalOptions="Center">
+                    <Label Grid.Column="0" Text="Hello Rider," TextColor="#FFD2D6" FontSize="15"/>
+                    <Label Grid.Column="1" Text="{Binding RiderName}" TextColor="White" FontSize="15" FontAttributes="Bold"/>
+                </Grid>
+
+                <Label Grid.Row="1" Grid.Column="0" 
+                       Text="Rider Dashboard" 
+                       TextColor="White" 
+                       FontSize="22" 
+                       FontAttributes="Bold"/>
+
+                <Grid Grid.Row="0" Grid.RowSpan="2" Grid.Column="1" ColumnDefinitions="Auto, Auto" ColumnSpacing="12" VerticalOptions="Center">
+                    <Button Grid.Column="0" Text="Profile" 
+                            Command="{Binding GoToProfileCommand}"
+                            BackgroundColor="{StaticResource Secondary}" 
+                            TextColor="{StaticResource PrimaryDark}"
+                            WidthRequest="60" 
+                            HeightRequest="36" 
+                            CornerRadius="18"
+                            Padding="0"
+                            FontSize="11"
+                            FontAttributes="Bold"/>
+                    
+                    <Button Grid.Column="1" Text="Logout" 
+                            Command="{Binding LogoutCommand}"
+                            BackgroundColor="#30FFFFFF" 
+                            TextColor="White"
+                            WidthRequest="60" 
+                            HeightRequest="36" 
+                            CornerRadius="18"
+                            Padding="0"
+                            FontSize="11"
+                            FontAttributes="Bold"/>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- Main Body Area -->
+        <ScrollView Grid.Row="1" Padding="15">
+            <VerticalStackLayout Spacing="18">
+                
+                <!-- Error Banner -->
+                <Border StrokeShape="RoundRectangle 8"
+                        BackgroundColor="#FFEBEE"
+                        StrokeThickness="0"
+                        Padding="12"
+                        IsVisible="{Binding HasErrorMessage}">
+                    <Label Text="{Binding ErrorMessage}"
+                           TextColor="{StaticResource Primary}"
+                           FontSize="13"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"
+                           HorizontalTextAlignment="Center"/>
+                </Border>
+
+                <!-- ACTIVE DELIVERY CARD (Resumption) -->
+                <VerticalStackLayout Spacing="10" IsVisible="{Binding HasActiveOrder}">
+                    <Label Text="Active Delivery In Progress" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+                    
+                    <Border StrokeShape="RoundRectangle 14"
+                            StrokeThickness="1.5"
+                            Stroke="{StaticResource Secondary}"
+                            BackgroundColor="White"
+                            Padding="15">
+                        <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="12">
+                            <!-- Header -->
+                            <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                                <Grid Grid.Column="0" RowDefinitions="Auto, Auto" RowSpacing="2">
+                                    <Label Grid.Row="0" Text="{Binding ActiveOrder.Id, StringFormat='Order #{0}'}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                                    <Label Grid.Row="1" Text="{Binding ActiveOrder.CreatedAt}" TextColor="{StaticResource Gray400}" FontSize="11"/>
+                                </Grid>
+                                <Border Grid.Column="1" StrokeShape="RoundRectangle 8" StrokeThickness="0"
+                                        BackgroundColor="{StaticResource Secondary}" Padding="10,4" VerticalOptions="Center">
+                                    <Label Text="{Binding ActiveOrder.Status}" TextColor="{StaticResource PrimaryDark}" FontSize="11" FontAttributes="Bold"/>
+                                </Border>
+                            </Grid>
+
+                            <!-- Address and Customer Info -->
+                            <Grid Grid.Row="1" RowDefinitions="Auto, Auto" RowSpacing="6">
+                                <Grid Grid.Row="0" ColumnDefinitions="70, *" MinimumHeightRequest="22">
+                                    <Label Grid.Column="0" Text="Address:" TextColor="#FF9800" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding ActiveOrder.DeliveryAddress}" TextColor="{StaticResource Gray600}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                                </Grid>
+                                <Grid Grid.Row="1" ColumnDefinitions="70, *" MinimumHeightRequest="22">
+                                    <Label Grid.Column="0" Text="Customer:" TextColor="{StaticResource Primary}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                    <Label Grid.Column="1" Text="{Binding ActiveOrder.CustomerName}" TextColor="{StaticResource Gray600}" FontSize="13" VerticalOptions="Center"/>
+                                </Grid>
+                            </Grid>
+
+                            <!-- Resume Button -->
+                            <Button Grid.Row="2"
+                                    Text="Resume Delivery"
+                                    Command="{Binding GoToActiveDeliveryCommand}"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    CornerRadius="10"
+                                    HeightRequest="46"/>
+                        </Grid>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Warning/Info banner if rider has active order -->
+                <Border StrokeShape="RoundRectangle 10"
+                        BackgroundColor="#FFF8E1"
+                        StrokeThickness="0"
+                        Padding="12"
+                        IsVisible="{Binding HasActiveOrder}">
+                    <Label Text="Complete your active delivery before accepting new ones." 
+                           TextColor="{StaticResource PrimaryDark}" FontSize="12" FontAttributes="Bold" 
+                           HorizontalTextAlignment="Center" HorizontalOptions="Center"/>
+                </Border>
+
+                <!-- Available Orders Section -->
+                <VerticalStackLayout Spacing="15" IsVisible="{Binding HasAvailableOrders}">
+                    <Label Text="Active Available Deliveries" FontSize="17" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+
+                    <!-- Scroll-friendly BindableLayout instead of CollectionView -->
+                    <VerticalStackLayout BindableLayout.ItemsSource="{Binding AvailableOrders}">
+                        <BindableLayout.ItemTemplate>
+                            <DataTemplate x:DataType="models:Order">
+                                <Border StrokeShape="RoundRectangle 14"
+                                        StrokeThickness="1"
+                                        Stroke="{StaticResource Gray100}"
+                                        BackgroundColor="White"
+                                        Padding="15"
+                                        Margin="0,0,0,12">
+                                    <Grid RowDefinitions="Auto, Auto, Auto" RowSpacing="12">
+                                        <!-- Order Metadata Header -->
+                                        <Grid Grid.Row="0" ColumnDefinitions="*, Auto">
+                                            <Grid Grid.Column="0" RowDefinitions="Auto, Auto" RowSpacing="2">
+                                                <Label Grid.Row="0" Text="{Binding Id, StringFormat='Order #{0}'}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                                                <Label Grid.Row="1" Text="{Binding CreatedAt}" TextColor="{StaticResource Gray400}" FontSize="11"/>
+                                            </Grid>
+                                            
+                                            <!-- Price -->
+                                            <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="16" FontAttributes="Bold" VerticalOptions="Center"/>
+                                        </Grid>
+
+                                        <!-- Address and Content -->
+                                        <Grid Grid.Row="1" RowDefinitions="Auto, Auto" RowSpacing="6">
+                                            <Grid Grid.Row="0" ColumnDefinitions="70, *" MinimumHeightRequest="22">
+                                                <Label Grid.Column="0" Text="Address:" TextColor="#FF9800" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                                <Label Grid.Column="1" Text="{Binding DeliveryAddress}" TextColor="{StaticResource Gray600}" FontSize="13" MaxLines="2" LineBreakMode="TailTruncation" VerticalOptions="Center"/>
+                                            </Grid>
+
+                                            <Grid Grid.Row="1" ColumnDefinitions="70, *" MinimumHeightRequest="22">
+                                                <Label Grid.Column="0" Text="Items:" TextColor="{StaticResource Gray500}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center"/>
+                                                <Label Grid.Column="1" Text="{Binding Items.Count, StringFormat='{0} items inside pack'}" TextColor="{StaticResource Gray500}" FontSize="12" VerticalOptions="Center"/>
+                                            </Grid>
+                                        </Grid>
+
+                                        <!-- Action Button -->
+                                        <Button Grid.Row="2"
+                                                Text="Accept Delivery"
+                                                Command="{Binding Source={RelativeSource AncestorType={x:Type vm:RiderDashboardViewModel}}, Path=AcceptOrderCommand}"
+                                                CommandParameter="{Binding .}"
+                                                BackgroundColor="{StaticResource Secondary}"
+                                                TextColor="{StaticResource PrimaryDark}"
+                                                FontAttributes="Bold"
+                                                CornerRadius="10"
+                                                HeightRequest="46">
+                                            <Button.Style>
+                                                <Style TargetType="Button">
+                                                    <Style.Triggers>
+                                                        <DataTrigger TargetType="Button" Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:RiderDashboardViewModel}}, Path=HasActiveOrder}" Value="True">
+                                                            <Setter Property="IsEnabled" Value="False"/>
+                                                            <Setter Property="BackgroundColor" Value="{StaticResource Gray300}"/>
+                                                            <Setter Property="TextColor" Value="{StaticResource Gray500}"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Button.Style>
+                                        </Button>
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </BindableLayout.ItemTemplate>
+                    </VerticalStackLayout>
+                </VerticalStackLayout>
+
+                <!-- Empty State View -->
+                <VerticalStackLayout IsVisible="{Binding HasAvailableOrders, Converter={StaticResource InvertedBoolConverter}}"
+                                     Spacing="15"
+                                     Padding="30"
+                                     HorizontalOptions="Center">
+                    <Label Text="Awaiting New Orders"
+                           TextColor="{StaticResource Gray900}"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           HorizontalOptions="Center"/>
+                    <Label Text="Orders placed by customers will show up here in real time. Keep this screen open!"
+                           TextColor="{StaticResource Gray500}"
+                           FontSize="13"
+                           HorizontalTextAlignment="Center"
+                           HorizontalOptions="Center"/>
+                    
+                    <ActivityIndicator IsRunning="True" Color="{StaticResource Primary}" WidthRequest="36" HeightRequest="36" HorizontalOptions="Center" Margin="0,15,0,0">
+                        <ActivityIndicator.Style>
+                            <Style TargetType="ActivityIndicator">
+                                <Style.Triggers>
+                                    <DataTrigger TargetType="ActivityIndicator" Binding="{Binding Source={RelativeSource AncestorType={x:Type vm:RiderDashboardViewModel}}, Path=HasActiveOrder}" Value="True">
+                                        <Setter Property="IsRunning" Value="False"/>
+                                        <Setter Property="IsVisible" Value="False"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </ActivityIndicator.Style>
+                    </ActivityIndicator>
+                </VerticalStackLayout>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <!-- Loading overlay -->
+        <Grid Grid.Row="1"
+              BackgroundColor="#90000000"
+              IsVisible="{Binding IsBusy}"
+              InputTransparent="False"
+              Margin="0">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <ActivityIndicator IsRunning="True" Color="{StaticResource Secondary}" WidthRequest="60" HeightRequest="60"/>
+                <Label Text="Claiming delivery dispatch..." TextColor="White" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

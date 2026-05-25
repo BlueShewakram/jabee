@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.RegisterPage"
+             x:DataType="vm:RegisterViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <ScrollView>
+            <Grid RowDefinitions="*, Auto" Padding="24" RowSpacing="20">
+                <!-- Content Area -->
+                <VerticalStackLayout Grid.Row="0" Spacing="25" VerticalOptions="Center" Margin="0,30,0,0">
+                    
+                    <!-- Mascot Badge -->
+                    <Grid WidthRequest="80" 
+                          HeightRequest="80" 
+                          HorizontalOptions="Center">
+                        <Ellipse Fill="{StaticResource Secondary}" WidthRequest="80" HeightRequest="80"/>
+                        <Ellipse Fill="White" WidthRequest="68" HeightRequest="68"/>
+                        <Ellipse Fill="{StaticResource Primary}" WidthRequest="56" HeightRequest="56"/>
+                        <Label Text="🐝" 
+                               FontSize="32"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Header -->
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="Create Account"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Join our joyful food delivery network"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray500}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- Form Box -->
+                    <Border StrokeShape="RoundRectangle 16"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray100}"
+                            BackgroundColor="White"
+                            Padding="20">
+                        
+                        <VerticalStackLayout Spacing="15">
+                            
+                            <!-- Error Notification Banner -->
+                            <Border StrokeShape="RoundRectangle 8"
+                                    BackgroundColor="#FFEBEE"
+                                    StrokeThickness="0"
+                                    Padding="12"
+                                    IsVisible="{Binding HasErrorMessage}"
+                                    Margin="0,0,0,10">
+                                <Label Text="{Binding ErrorMessage}"
+                                       TextColor="{StaticResource Primary}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+                            </Border>
+
+                            <!-- Name Field -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Full Name"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray300}"
+                                        Padding="12,2"
+                                        BackgroundColor="White">
+                                    <Entry Text="{Binding Name}"
+                                           Placeholder="Enter your full name"
+                                           TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Email Field -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Email Address"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray300}"
+                                        Padding="12,2"
+                                        BackgroundColor="White">
+                                    <Entry Text="{Binding Email}"
+                                           Placeholder="name@example.com"
+                                           Keyboard="Email"
+                                           TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Password Field -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Password"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray300}"
+                                        Padding="12,2"
+                                        BackgroundColor="White">
+                                    <Entry Text="{Binding Password}"
+                                           Placeholder="Choose a secure password"
+                                           IsPassword="True"
+                                           TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Role Selection Field -->
+                            <VerticalStackLayout Spacing="8">
+                                <Label Text="Register As"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                
+                                <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                                    
+                                    <!-- Customer Role -->
+                                    <Border Grid.Column="0"
+                                            StrokeShape="RoundRectangle 10"
+                                            StrokeThickness="1.5"
+                                            Stroke="{Binding IsCustomerSelected, Converter={StaticResource RoleBorderColorConverter}}"
+                                            Padding="10"
+                                            BackgroundColor="{Binding IsCustomerSelected, Converter={StaticResource RoleBgColorConverter}}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="SelectCustomerRole"/>
+                                        </Border.GestureRecognizers>
+                                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                            <Label Text="🛍️" FontSize="18" VerticalOptions="Center"/>
+                                            <Label Text="Customer" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Gray900}" VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+
+                                    <!-- Rider Role -->
+                                    <Border Grid.Column="1"
+                                            StrokeShape="RoundRectangle 10"
+                                            StrokeThickness="1.5"
+                                            Stroke="{Binding IsRiderSelected, Converter={StaticResource RoleBorderColorConverter}}"
+                                            Padding="10"
+                                            BackgroundColor="{Binding IsRiderSelected, Converter={StaticResource RoleBgColorConverter}}">
+                                        <Border.GestureRecognizers>
+                                            <TapGestureRecognizer Tapped="SelectRiderRole"/>
+                                        </Border.GestureRecognizers>
+                                        <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+                                            <Label Text="🏍️" FontSize="18" VerticalOptions="Center"/>
+                                            <Label Text="Rider" FontSize="14" FontAttributes="Bold" TextColor="{StaticResource Gray900}" VerticalOptions="Center"/>
+                                        </HorizontalStackLayout>
+                                    </Border>
+                                    
+                                </Grid>
+                            </VerticalStackLayout>
+
+                            <!-- Register Action Button -->
+                            <Button Text="Create Account"
+                                    Command="{Binding RegisterCommand}"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    HeightRequest="52"
+                                    CornerRadius="26"
+                                    Margin="0,15,0,0"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Bottom Link Area -->
+                <HorizontalStackLayout Grid.Row="1"
+                                       HorizontalOptions="Center"
+                                       Spacing="5"
+                                       Margin="0,0,0,30">
+                    <Label Text="Already have an account?"
+                           TextColor="{StaticResource Gray600}"
+                           FontSize="14"
+                           VerticalOptions="Center"/>
+                    <Label Text="Sign In"
+                           TextColor="{StaticResource Primary}"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToLoginCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <!-- Loading HUD overlay -->
+        <Grid BackgroundColor="#90000000"
+              IsVisible="{Binding IsBusy}"
+              InputTransparent="False"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <ActivityIndicator IsRunning="True" Color="{StaticResource Secondary}" WidthRequest="60" HeightRequest="60"/>
+                <Label Text="Registering account..." TextColor="White" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

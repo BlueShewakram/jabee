@@ -1,0 +1,819 @@
+<?xml version="1.0"?>
+<doc>
+    <assembly>
+        <name>JollibeeApp</name>
+    </assembly>
+    <members>
+        <member name="T:JollibeeApp.Models.CartItem">
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.Models.CartItem.Food">
+            <inheritdoc cref="F:JollibeeApp.Models.CartItem._food"/>
+        </member>
+        <member name="P:JollibeeApp.Models.CartItem.Quantity">
+            <inheritdoc cref="F:JollibeeApp.Models.CartItem._quantity"/>
+        </member>
+        <member name="P:JollibeeApp.Models.CartItem.SpecialInstructions">
+            <inheritdoc cref="F:JollibeeApp.Models.CartItem._specialInstructions"/>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.ActiveDeliveryViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.OrderId">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._orderId"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.Order">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._order"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.CanPickUp">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._canPickUp"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.CanStartDelivery">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._canStartDelivery"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.CanCompleteDelivery">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._canCompleteDelivery"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.IsSimulationActive">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel._isSimulationActive"/>
+        </member>
+        <member name="M:JollibeeApp.ViewModels.ActiveDeliveryViewModel.OnOrderIdChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.OrderId"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.OrderId"/> is changed.</remarks>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel.updateStatusCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.UpdateStatusCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.UpdateStatusCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.ActiveDeliveryViewModel.UpdateStatusAsync(System.String)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.ActiveDeliveryViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ActiveDeliveryViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.ActiveDeliveryViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.BaseViewModel">
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.BaseViewModel.IsBusy">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.BaseViewModel._isBusy"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.BaseViewModel.Title">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.BaseViewModel._title"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.BaseViewModel.ErrorMessage">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.BaseViewModel._errorMessage"/>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.CartViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.TotalPrice">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CartViewModel._totalPrice"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.DeliveryFee">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CartViewModel._deliveryFee"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.GrandTotal">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CartViewModel._grandTotal"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.IsEmpty">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CartViewModel._isEmpty"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.increaseQuantityCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.IncreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.IncreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.IncreaseQuantity(JollibeeApp.Models.CartItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.decreaseQuantityCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.DecreaseQuantityCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.DecreaseQuantityCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.DecreaseQuantity(JollibeeApp.Models.CartItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.removeItemCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.RemoveItemCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.RemoveItemCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.RemoveItem(JollibeeApp.Models.CartItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.clearCartCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.ClearCartCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.ClearCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.ClearCart"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.checkoutCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.CheckoutCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.CheckoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.CheckoutAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CartViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CartViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CartViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CartViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.CheckoutViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.CustomerName">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._customerName"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.CustomerPhone">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._customerPhone"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.DeliveryAddress">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._deliveryAddress"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.TotalPrice">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._totalPrice"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.DeliveryFee">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._deliveryFee"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.GrandTotal">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.CheckoutViewModel._grandTotal"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CheckoutViewModel.placeOrderCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CheckoutViewModel.PlaceOrderCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.PlaceOrderCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CheckoutViewModel.PlaceOrderAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.CheckoutViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.CheckoutViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.CheckoutViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.CheckoutViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.HomeViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.UserName">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._userName"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.SearchQuery">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._searchQuery"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.SelectedCategory">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._selectedCategory"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.SelectedBranch">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._selectedBranch"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.CartCount">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._cartCount"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.CartTotal">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._cartTotal"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.IsCartVisible">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.HomeViewModel._isCartVisible"/>
+        </member>
+        <member name="M:JollibeeApp.ViewModels.HomeViewModel.OnSelectedBranchChanged(JollibeeApp.Models.Restaurant)">
+            <summary>Executes the logic for when <see cref="P:JollibeeApp.ViewModels.HomeViewModel.SelectedBranch"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:JollibeeApp.ViewModels.HomeViewModel.SelectedBranch"/> is changed.</remarks>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.loadRestaurantsCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.LoadRestaurantsCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.LoadRestaurantsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.LoadRestaurantsAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.selectCategoryCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.SelectCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.SelectCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.SelectCategory(JollibeeApp.ViewModels.CategoryItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.searchCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.SearchCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.SearchCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.Search"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.addToCartCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.AddToCartCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.AddToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.AddToCart(JollibeeApp.Models.FoodItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.goToDetailsCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.GoToDetailsCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.GoToDetailsCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.GoToDetailsAsync(JollibeeApp.Models.Restaurant)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.goToCartCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.GoToCartCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.GoToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.GoToCartAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.goToHistoryCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.GoToHistoryCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.GoToHistoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.GoToHistoryAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.HomeViewModel.goToProfileCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.HomeViewModel.GoToProfileCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.HomeViewModel.GoToProfileCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.HomeViewModel.GoToProfileAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.LoginViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.LoginViewModel.Email">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.LoginViewModel._email"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.LoginViewModel.Password">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.LoginViewModel._password"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.LoginViewModel.loginCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.LoginViewModel.LoginCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.LoginViewModel.LoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.LoginViewModel.LoginAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.LoginViewModel.goToRegisterCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.LoginViewModel.GoToRegisterCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.LoginViewModel.GoToRegisterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.LoginViewModel.GoToRegisterAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.OrderHistoryViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.OrderHistoryViewModel.refreshOrdersCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.OrderHistoryViewModel.RefreshOrdersCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderHistoryViewModel.RefreshOrdersCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.OrderHistoryViewModel.RefreshOrdersAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.OrderHistoryViewModel.goToTrackingCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.OrderHistoryViewModel.GoToTrackingCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderHistoryViewModel.GoToTrackingCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.OrderHistoryViewModel.GoToTrackingAsync(JollibeeApp.Models.Order)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.OrderHistoryViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.OrderHistoryViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderHistoryViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.OrderHistoryViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.OrderTrackingViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.OrderId">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._orderId"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.Order">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._order"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.IsWaiting">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._isWaiting"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.IsPreparing">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._isPreparing"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.IsPickedUp">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._isPickedUp"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.IsOnTheWay">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._isOnTheWay"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.IsDelivered">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._isDelivered"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.EstimatedDistance">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._estimatedDistance"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.RiderStatusText">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.OrderTrackingViewModel._riderStatusText"/>
+        </member>
+        <member name="M:JollibeeApp.ViewModels.OrderTrackingViewModel.OnOrderIdChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:JollibeeApp.ViewModels.OrderTrackingViewModel.OrderId"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:JollibeeApp.ViewModels.OrderTrackingViewModel.OrderId"/> is changed.</remarks>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.OrderTrackingViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.OrderTrackingViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.OrderTrackingViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.OrderTrackingViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.ProfileViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.User">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ProfileViewModel._user"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.RoleText">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ProfileViewModel._roleText"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.SessionModeText">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ProfileViewModel._sessionModeText"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.TotalOrdersCount">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.ProfileViewModel._totalOrdersCount"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.ProfileViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.ProfileViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.ProfileViewModel.LogoutAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.ProfileViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.ProfileViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.ProfileViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.ProfileViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.RegisterViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.Name">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RegisterViewModel._name"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.Email">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RegisterViewModel._email"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.Password">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RegisterViewModel._password"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.IsCustomerSelected">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RegisterViewModel._isCustomerSelected"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.IsRiderSelected">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RegisterViewModel._isRiderSelected"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RegisterViewModel.registerCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RegisterViewModel.RegisterCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.RegisterCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RegisterViewModel.RegisterAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RegisterViewModel.goToLoginCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RegisterViewModel.GoToLoginCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RegisterViewModel.GoToLoginCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RegisterViewModel.GoToLoginAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.RestaurantDetailsViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.RestaurantId">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._restaurantId"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.Restaurant">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._restaurant"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.SelectedCategory">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._selectedCategory"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.CartCount">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._cartCount"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.CartTotal">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._cartTotal"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.IsCartVisible">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel._isCartVisible"/>
+        </member>
+        <member name="M:JollibeeApp.ViewModels.RestaurantDetailsViewModel.OnRestaurantIdChanged(System.String)">
+            <summary>Executes the logic for when <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.RestaurantId"/> just changed.</summary>
+            <param name="value">The new property value that was set.</param>
+            <remarks>This method is invoked right after the value of <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.RestaurantId"/> is changed.</remarks>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel.selectCategoryCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.SelectCategoryCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.SelectCategoryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RestaurantDetailsViewModel.SelectCategory(JollibeeApp.ViewModels.CategoryItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel.addToCartCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.AddToCartCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.AddToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RestaurantDetailsViewModel.AddToCart(JollibeeApp.Models.FoodItem)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel.goToCartCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoToCartCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoToCartCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoToCartAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RestaurantDetailsViewModel.goBackCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoBackCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoBackCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RestaurantDetailsViewModel.GoBackAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.ViewModels.RiderDashboardViewModel">
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+            <inheritdoc/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.RiderName">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RiderDashboardViewModel._riderName"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.HasAvailableOrders">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RiderDashboardViewModel._hasAvailableOrders"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.ActiveOrder">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RiderDashboardViewModel._activeOrder"/>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.HasActiveOrder">
+            <inheritdoc cref="F:JollibeeApp.ViewModels.RiderDashboardViewModel._hasActiveOrder"/>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RiderDashboardViewModel.acceptOrderCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RiderDashboardViewModel.AcceptOrderCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.AcceptOrderCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand`1"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RiderDashboardViewModel.AcceptOrderAsync(JollibeeApp.Models.Order)"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RiderDashboardViewModel.goToActiveDeliveryCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToActiveDeliveryCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToActiveDeliveryCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToActiveDeliveryAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RiderDashboardViewModel.goToProfileCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToProfileCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToProfileCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RiderDashboardViewModel.GoToProfileAsync"/>.</summary>
+        </member>
+        <member name="F:JollibeeApp.ViewModels.RiderDashboardViewModel.logoutCommand">
+            <summary>The backing field for <see cref="P:JollibeeApp.ViewModels.RiderDashboardViewModel.LogoutCommand"/>.</summary>
+        </member>
+        <member name="P:JollibeeApp.ViewModels.RiderDashboardViewModel.LogoutCommand">
+            <summary>Gets an <see cref="T:CommunityToolkit.Mvvm.Input.IAsyncRelayCommand"/> instance wrapping <see cref="M:JollibeeApp.ViewModels.RiderDashboardViewModel.LogoutAsync"/>.</summary>
+        </member>
+        <member name="T:JollibeeApp.Resource">
+            <summary>
+            Android Resource Designer class.
+            Exposes the Android Resource designer assembly into the project Namespace.
+            </summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Food">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Food" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Quantity">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Quantity" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Subtotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Subtotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SpecialInstructions">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SpecialInstructions" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.OrderId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "OrderId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Order">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Order" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanPickUp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanPickUp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanStartDelivery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanStartDelivery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CanCompleteDelivery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CanCompleteDelivery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsSimulationActive">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsSimulationActive" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsNotBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsNotBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalPrice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalPrice" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DeliveryFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DeliveryFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.GrandTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "GrandTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CustomerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CustomerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CustomerPhone">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CustomerPhone" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.DeliveryAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "DeliveryAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SearchQuery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SearchQuery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SelectedBranch">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SelectedBranch" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CartCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CartCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.CartTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "CartTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCartVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCartVisible" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsWaiting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsWaiting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsPreparing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsPreparing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsPickedUp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsPickedUp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsOnTheWay">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsOnTheWay" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsDelivered">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsDelivered" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.EstimatedDistance">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "EstimatedDistance" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RiderStatusText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RiderStatusText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.User">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "User" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RoleText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RoleText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.SessionModeText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "SessionModeText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.TotalOrdersCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "TotalOrdersCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsCustomerSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsCustomerSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.IsRiderSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "IsRiderSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RestaurantId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RestaurantId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.Restaurant">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "Restaurant" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.RiderName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "RiderName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasAvailableOrders">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasAvailableOrders" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.ActiveOrder">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "ActiveOrder" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangingArgs.HasActiveOrder">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangingEventArgs"/> instance for all "HasActiveOrder" generated properties.</summary>
+        </member>
+        <member name="T:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs">
+            <summary>
+            A helper type providing cached, reusable <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instances
+            for all properties generated with <see cref="T:CommunityToolkit.Mvvm.ComponentModel.ObservablePropertyAttribute"/>.
+            </summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Food">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Food" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Quantity">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Quantity" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Subtotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Subtotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SpecialInstructions">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SpecialInstructions" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.OrderId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "OrderId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Order">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Order" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanPickUp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanPickUp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanStartDelivery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanStartDelivery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CanCompleteDelivery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CanCompleteDelivery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsSimulationActive">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsSimulationActive" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsNotBusy">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsNotBusy" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Title">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Title" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasErrorMessage">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasErrorMessage" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalPrice">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalPrice" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DeliveryFee">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DeliveryFee" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.GrandTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "GrandTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsEmpty">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsEmpty" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CustomerName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CustomerName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CustomerPhone">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CustomerPhone" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.DeliveryAddress">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "DeliveryAddress" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.UserName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "UserName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SearchQuery">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SearchQuery" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedCategory">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedCategory" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SelectedBranch">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SelectedBranch" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CartCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CartCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.CartTotal">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "CartTotal" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCartVisible">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCartVisible" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Email">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Email" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Password">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Password" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsWaiting">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsWaiting" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsPreparing">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsPreparing" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsPickedUp">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsPickedUp" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsOnTheWay">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsOnTheWay" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsDelivered">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsDelivered" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.EstimatedDistance">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "EstimatedDistance" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RiderStatusText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RiderStatusText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.User">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "User" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RoleText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RoleText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.SessionModeText">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "SessionModeText" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.TotalOrdersCount">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "TotalOrdersCount" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Name">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Name" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsCustomerSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsCustomerSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.IsRiderSelected">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "IsRiderSelected" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RestaurantId">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RestaurantId" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.Restaurant">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "Restaurant" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.RiderName">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "RiderName" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasAvailableOrders">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasAvailableOrders" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.ActiveOrder">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "ActiveOrder" generated properties.</summary>
+        </member>
+        <member name="F:CommunityToolkit.Mvvm.ComponentModel.__Internals.__KnownINotifyPropertyChangedArgs.HasActiveOrder">
+            <summary>The cached <see cref="T:System.ComponentModel.PropertyChangedEventArgs"/> instance for all "HasActiveOrder" generated properties.</summary>
+        </member>
+    </members>
+</doc>

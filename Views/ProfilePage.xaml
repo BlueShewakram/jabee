@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.ProfilePage"
+             x:DataType="vm:ProfileViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Navigation Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="15,10"
+                Shadow="{x:Null}">
+            <Grid ColumnDefinitions="40, *">
+                <Button Grid.Column="0"
+                        Text="⬅️"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Gray900}"
+                        FontSize="18"
+                        Padding="0"/>
+                
+                <Label Grid.Column="1"
+                       Text="My Profile"
+                       TextColor="{StaticResource Gray900}"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="-40,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Profile Details ScrollView -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20" Padding="15,20,15,30">
+                
+                <!-- Main Info Card -->
+                <Border StrokeShape="RoundRectangle 16"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray100}"
+                        BackgroundColor="White"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="15" HorizontalOptions="Center">
+                        
+                        <!-- Avatar Shield -->
+                        <Grid WidthRequest="90" HeightRequest="90" HorizontalOptions="Center">
+                            <Ellipse Fill="{StaticResource Secondary}" WidthRequest="90" HeightRequest="90"/>
+                            <Ellipse Fill="White" WidthRequest="78" HeightRequest="78"/>
+                            <Ellipse Fill="{StaticResource Primary}" WidthRequest="66" HeightRequest="66"/>
+                            <Label Text="👤" FontSize="36" HorizontalOptions="Center" VerticalOptions="Center"/>
+                        </Grid>
+
+                        <VerticalStackLayout Spacing="4" HorizontalOptions="Center">
+                            <Label Text="{Binding User.Name}" TextColor="{StaticResource Gray900}" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="{Binding User.Email}" TextColor="{StaticResource Gray500}" FontSize="13" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+
+                        <!-- Role Badge -->
+                        <Border BackgroundColor="{StaticResource Secondary}"
+                                StrokeThickness="0"
+                                Padding="12,5"
+                                StrokeShape="RoundRectangle 12"
+                                HorizontalOptions="Center">
+                            <Label Text="{Binding RoleText}" TextColor="{StaticResource PrimaryDark}" FontSize="12" FontAttributes="Bold"/>
+                        </Border>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Statistics Grid -->
+                <Grid ColumnDefinitions="*, *" ColumnSpacing="15">
+                    
+                    <!-- Stats Card 1: Orders -->
+                    <Border Grid.Column="0" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="15">
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <Label Text="Total Orders" TextColor="{StaticResource Gray500}" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="{Binding TotalOrdersCount}" TextColor="{StaticResource Primary}" FontSize="24" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="Placed orders" TextColor="{StaticResource Gray400}" FontSize="10" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Stats Card 2: Account Status -->
+                    <Border Grid.Column="1" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White" Padding="15">
+                        <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                            <Label Text="Account Status" TextColor="{StaticResource Gray500}" FontSize="11" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            <Label Text="ONLINE" TextColor="#4CAF50" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,5,0,5"/>
+                            <Label Text="Ready to deliver" TextColor="{StaticResource Gray400}" FontSize="10" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <!-- Telemetry Database mode badge -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray100}"
+                        BackgroundColor="White"
+                        Padding="15">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="⚙️" FontSize="18" VerticalOptions="Center" Margin="0,0,10,0"/>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                            <Label Text="System Connection Mode" TextColor="{StaticResource Gray500}" FontSize="11" FontAttributes="Bold"/>
+                            <Label Text="{Binding SessionModeText}" TextColor="{StaticResource Gray900}" FontSize="13" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Logout Button -->
+                <Button Text="Logout / Sign Out"
+                        Command="{Binding LogoutCommand}"
+                        BackgroundColor="White"
+                        TextColor="{StaticResource Primary}"
+                        BorderColor="{StaticResource Primary}"
+                        BorderWidth="1.5"
+                        FontAttributes="Bold"
+                        FontSize="15"
+                        HeightRequest="50"
+                        CornerRadius="25"
+                        Margin="0,15,0,0"/>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

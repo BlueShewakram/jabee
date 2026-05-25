@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.OrderTrackingPage"
+             x:DataType="vm:OrderTrackingViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Navigation Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="15,10"
+                Shadow="{x:Null}">
+            <Grid ColumnDefinitions="*, Auto">
+                <Label Grid.Column="0"
+                       Text="Live Order Tracking"
+                       TextColor="{StaticResource Gray900}"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       VerticalOptions="Center"/>
+                
+                <Button Grid.Column="1"
+                        Text="Go to Home"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Primary}"
+                        FontAttributes="Bold"
+                        FontSize="13"
+                        Padding="0"
+                        VerticalOptions="Center"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Body ScrollView -->
+        <ScrollView Grid.Row="1">
+            <VerticalStackLayout Spacing="20" Padding="15,15,15,30">
+                
+                <!-- Status Message Display -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="15">
+                    <Grid ColumnDefinitions="Auto, *">
+                        <Label Grid.Column="0" Text="🛵" FontSize="36" VerticalOptions="Center" Margin="0,0,15,0"/>
+                        <VerticalStackLayout Grid.Column="1" Spacing="4" VerticalOptions="Center">
+                            <Label Text="{Binding RiderStatusText}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                            <Label Text="{Binding EstimatedDistance}" TextColor="{StaticResource Primary}" FontSize="13" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <!-- Digital Coordinate HUD (Mock Map coordinates) -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        BackgroundColor="#212121"
+                        Padding="15">
+                    <VerticalStackLayout Spacing="8">
+                        <Grid ColumnDefinitions="*, Auto">
+                            <Label Grid.Column="0" Text="LIVE POSITION TELEMETRY" TextColor="#FFC107" FontSize="11" FontAttributes="Bold"/>
+                            <HorizontalStackLayout Grid.Column="1" Spacing="5" VerticalOptions="Center">
+                                <Ellipse WidthRequest="8" HeightRequest="8" Fill="#4CAF50" VerticalOptions="Center"/>
+                                <Label Text="ACTIVE" TextColor="#4CAF50" FontSize="10" FontAttributes="Bold" VerticalOptions="Center"/>
+                            </HorizontalStackLayout>
+                        </Grid>
+
+                        <Grid ColumnDefinitions="*, *" ColumnSpacing="10" Margin="0,5,0,0">
+                            <!-- Latitude -->
+                            <Border Grid.Column="0" StrokeShape="RoundRectangle 6" BackgroundColor="#2D2D2D" StrokeThickness="0" Padding="8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="LATITUDE" TextColor="{StaticResource Gray400}" FontSize="9" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Order.Latitude, StringFormat='{0:0.0000}° N'}" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+
+                            <!-- Longitude -->
+                            <Border Grid.Column="1" StrokeShape="RoundRectangle 6" BackgroundColor="#2D2D2D" StrokeThickness="0" Padding="8">
+                                <VerticalStackLayout Spacing="2">
+                                    <Label Text="LONGITUDE" TextColor="{StaticResource Gray400}" FontSize="9" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Order.Longitude, StringFormat='{0:0.0000}° E'}" TextColor="White" FontSize="14" FontAttributes="Bold"/>
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Horizontal Route Track -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="0"
+                        BackgroundColor="White"
+                        Padding="15"
+                        HeightRequest="120">
+                    <Grid RowDefinitions="*, Auto" RowSpacing="10">
+                        <Grid Grid.Row="0" VerticalOptions="Center" Margin="10,0">
+                            <!-- Background line -->
+                            <BoxView HeightRequest="4" Color="{StaticResource Tertiary}" VerticalOptions="Center" CornerRadius="2"/>
+                            
+                            <!-- Completed line -->
+                            <ProgressBar Progress="{Binding Order.DistanceProgress}" 
+                                         ProgressColor="{StaticResource Secondary}" 
+                                         VerticalOptions="Center"
+                                         HeightRequest="4"/>
+
+                            <!-- Nodes -->
+                            <Grid ColumnDefinitions="*, *">
+                                <!-- Kitchen Node -->
+                                <Border Grid.Column="0" HorizontalOptions="Start" WidthRequest="32" HeightRequest="32" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Primary}" StrokeThickness="0">
+                                    <Label Text="🐝" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                                
+                                <!-- Home Node -->
+                                <Border Grid.Column="1" HorizontalOptions="End" WidthRequest="32" HeightRequest="32" StrokeShape="RoundRectangle 16" BackgroundColor="{StaticResource Secondary}" StrokeThickness="0">
+                                    <Label Text="🏠" FontSize="14" HorizontalOptions="Center" VerticalOptions="Center"/>
+                                </Border>
+                            </Grid>
+                        </Grid>
+                        
+                        <Label Grid.Row="1" 
+                               Text="Simulated Delivery Journey Track" 
+                               TextColor="{StaticResource Gray500}" 
+                               FontSize="11" 
+                               HorizontalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+                <!-- Vertical Delivery Timeline -->
+                <Label Text="Delivery Timeline" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray100}"
+                        BackgroundColor="White"
+                        Padding="20">
+                    <VerticalStackLayout Spacing="0">
+                        
+                        <!-- Step 1: Placed -->
+                        <Grid ColumnDefinitions="30, *" RowDefinitions="Auto, 30" ColumnSpacing="15">
+                            <Ellipse Grid.Column="0" Grid.Row="0" WidthRequest="20" HeightRequest="20" Fill="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="Center"/>
+                            <BoxView Grid.Column="0" Grid.Row="1" WidthRequest="2.5" Color="{StaticResource Primary}" HorizontalOptions="Center" VerticalOptions="FillAndExpand" Margin="0,-5,0,-5"/>
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Spacing="2">
+                                <Label Text="Order Placed" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Your order has been saved successfully" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Step 2: Preparing -->
+                        <Grid ColumnDefinitions="30, *" RowDefinitions="Auto, 30" ColumnSpacing="15">
+                            <!-- Outer circle toggled by preparing state -->
+                            <Ellipse Grid.Column="0" Grid.Row="0" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="Ellipse" Binding="{Binding IsPreparing}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <BoxView Grid.Column="0" Grid.Row="1" WidthRequest="2.5" HorizontalOptions="Center" VerticalOptions="FillAndExpand" Margin="0,-5,0,-5">
+                                <BoxView.Style>
+                                    <Style TargetType="BoxView">
+                                        <Setter Property="Color" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding IsPreparing}" Value="True">
+                                                <Setter Property="Color" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </BoxView.Style>
+                            </BoxView>
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Spacing="2">
+                                <Label Text="Kitchen Preparing" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Store is preparing your Jollibee meals" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Step 3: Picked Up -->
+                        <Grid ColumnDefinitions="30, *" RowDefinitions="Auto, 30" ColumnSpacing="15">
+                            <Ellipse Grid.Column="0" Grid.Row="0" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="Ellipse" Binding="{Binding IsPickedUp}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <BoxView Grid.Column="0" Grid.Row="1" WidthRequest="2.5" HorizontalOptions="Center" VerticalOptions="FillAndExpand" Margin="0,-5,0,-5">
+                                <BoxView.Style>
+                                    <Style TargetType="BoxView">
+                                        <Setter Property="Color" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding IsPickedUp}" Value="True">
+                                                <Setter Property="Color" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </BoxView.Style>
+                            </BoxView>
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Spacing="2">
+                                <Label Text="Picked Up" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Rider has collected your hot food packet" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Step 4: On the way -->
+                        <Grid ColumnDefinitions="30, *" RowDefinitions="Auto, 30" ColumnSpacing="15">
+                            <Ellipse Grid.Column="0" Grid.Row="0" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="Ellipse" Binding="{Binding IsOnTheWay}" Value="True">
+                                                <Setter Property="Fill" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <BoxView Grid.Column="0" Grid.Row="1" WidthRequest="2.5" HorizontalOptions="Center" VerticalOptions="FillAndExpand" Margin="0,-5,0,-5">
+                                <BoxView.Style>
+                                    <Style TargetType="BoxView">
+                                        <Setter Property="Color" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="BoxView" Binding="{Binding IsOnTheWay}" Value="True">
+                                                <Setter Property="Color" Value="{StaticResource Primary}"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </BoxView.Style>
+                            </BoxView>
+                            <VerticalStackLayout Grid.Column="1" Grid.Row="0" Grid.RowSpan="2" Spacing="2">
+                                <Label Text="Out for Delivery" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Rider is speeding towards your house" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                        <!-- Step 5: Delivered -->
+                        <Grid ColumnDefinitions="30, *" ColumnSpacing="15">
+                            <Ellipse Grid.Column="0" WidthRequest="20" HeightRequest="20" HorizontalOptions="Center" VerticalOptions="Center">
+                                <Ellipse.Style>
+                                    <Style TargetType="Ellipse">
+                                        <Setter Property="Fill" Value="{StaticResource Gray300}"/>
+                                        <Style.Triggers>
+                                            <DataTrigger TargetType="Ellipse" Binding="{Binding IsDelivered}" Value="True">
+                                                <Setter Property="Fill" Value="#4CAF50"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Ellipse.Style>
+                            </Ellipse>
+                            <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                <Label Text="Delivered" TextColor="{StaticResource Gray900}" FontSize="14" FontAttributes="Bold"/>
+                                <Label Text="Order completed successfully. Enjoy!" TextColor="{StaticResource Gray500}" FontSize="12"/>
+                            </VerticalStackLayout>
+                        </Grid>
+
+                    </VerticalStackLayout>
+                </Border>
+
+                <!-- Assigned Rider Information -->
+                <Border StrokeShape="RoundRectangle 12"
+                        StrokeThickness="1"
+                        Stroke="{StaticResource Gray100}"
+                        BackgroundColor="White"
+                        Padding="15"
+                        IsVisible="{Binding IsPreparing}">
+                    <Grid ColumnDefinitions="50, *, Auto">
+                        <Border Grid.Column="0" StrokeShape="RoundRectangle 25" StrokeThickness="0" WidthRequest="50" HeightRequest="50">
+                            <Image Source="profile_rider.jpg" Aspect="AspectFit"/>
+                        </Border>
+                        
+                        <VerticalStackLayout Grid.Column="1" Spacing="3" Margin="15,0,0,0" VerticalOptions="Center">
+                            <Label Text="Your Delivery Rider" TextColor="{StaticResource Gray500}" FontSize="11" FontAttributes="Bold"/>
+                            <Label Text="{Binding Order.RiderName}" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                        </VerticalStackLayout>
+                        
+                        <Button Grid.Column="2" 
+                                Text="📞 Call Rider" 
+                                BackgroundColor="{StaticResource Tertiary}" 
+                                TextColor="{StaticResource Gray900}" 
+                                FontSize="12" 
+                                FontAttributes="Bold"
+                                HeightRequest="36"
+                                CornerRadius="18"
+                                Padding="15,0"
+                                VerticalOptions="Center"/>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+</ContentPage>

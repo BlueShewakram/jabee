@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.LoginPage"
+             x:DataType="vm:LoginViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid>
+        <ScrollView>
+            <Grid RowDefinitions="*, Auto" Padding="24" RowSpacing="20">
+                <!-- Content Area -->
+                <VerticalStackLayout Grid.Row="0" Spacing="25" VerticalOptions="Center" Margin="0,30,0,0">
+                    
+                    <!-- Mascot Badge -->
+                    <Grid WidthRequest="100" 
+                          HeightRequest="100" 
+                          HorizontalOptions="Center">
+                        <Ellipse Fill="{StaticResource Secondary}" WidthRequest="100" HeightRequest="100"/>
+                        <Ellipse Fill="White" WidthRequest="85" HeightRequest="85"/>
+                        <Ellipse Fill="{StaticResource Primary}" WidthRequest="70" HeightRequest="70"/>
+                        <Label Text="🐝" 
+                               FontSize="40"
+                               HorizontalOptions="Center" 
+                               VerticalOptions="Center" />
+                    </Grid>
+
+                    <!-- Welcome Headers -->
+                    <VerticalStackLayout Spacing="5" HorizontalOptions="Center">
+                        <Label Text="Welcome to Jolly Delivery!"
+                               FontSize="26"
+                               FontAttributes="Bold"
+                               TextColor="{StaticResource Gray900}"
+                               HorizontalOptions="Center"/>
+                        <Label Text="Deliciousness is just a few clicks away"
+                               FontSize="14"
+                               TextColor="{StaticResource Gray500}"
+                               HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+
+                    <!-- Login Form Box -->
+                    <Border StrokeShape="RoundRectangle 16"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray100}"
+                            BackgroundColor="White"
+                            Padding="20"
+                            Margin="0,10,0,0">
+                        
+                        <VerticalStackLayout Spacing="15">
+                            
+                            <!-- Error Notification Banner -->
+                            <Border StrokeShape="RoundRectangle 8"
+                                    BackgroundColor="#FFEBEE"
+                                    StrokeThickness="0"
+                                    Padding="12"
+                                    IsVisible="{Binding HasErrorMessage}"
+                                    Margin="0,0,0,10">
+                                <Label Text="{Binding ErrorMessage}"
+                                       TextColor="{StaticResource Primary}"
+                                       FontSize="13"
+                                       FontAttributes="Bold"
+                                       HorizontalOptions="Center"
+                                       HorizontalTextAlignment="Center"/>
+                            </Border>
+
+                            <!-- Email Field -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Email Address"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray300}"
+                                        Padding="12,2"
+                                        BackgroundColor="White">
+                                    <Entry Text="{Binding Email}"
+                                           Placeholder="customer@jollibee.com or rider@jollibee.com"
+                                           Keyboard="Email"
+                                           TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Password Field -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Password"
+                                       FontSize="12"
+                                       FontAttributes="Bold"
+                                       TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 10"
+                                        StrokeThickness="1.5"
+                                        Stroke="{StaticResource Gray300}"
+                                        Padding="12,2"
+                                        BackgroundColor="White">
+                                    <Entry Text="{Binding Password}"
+                                           Placeholder="customer123 or rider123"
+                                           IsPassword="True"
+                                           TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Login Action Button -->
+                            <Button Text="Sign In"
+                                    Command="{Binding LoginCommand}"
+                                    BackgroundColor="{StaticResource Primary}"
+                                    TextColor="White"
+                                    FontAttributes="Bold"
+                                    FontSize="16"
+                                    HeightRequest="52"
+                                    CornerRadius="26"
+                                    Margin="0,15,0,0"/>
+
+                        </VerticalStackLayout>
+                    </Border>
+                </VerticalStackLayout>
+
+                <!-- Bottom Link Area -->
+                <HorizontalStackLayout Grid.Row="1"
+                                       HorizontalOptions="Center"
+                                       Spacing="5"
+                                       Margin="0,0,0,30">
+                    <Label Text="New to Jolly Delivery?"
+                           TextColor="{StaticResource Gray600}"
+                           FontSize="14"
+                           VerticalOptions="Center"/>
+                    <Label Text="Register Account"
+                           TextColor="{StaticResource Primary}"
+                           FontAttributes="Bold"
+                           FontSize="14"
+                           VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Command="{Binding GoToRegisterCommand}"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </HorizontalStackLayout>
+            </Grid>
+        </ScrollView>
+
+        <!-- Loading HUD overlay -->
+        <Grid BackgroundColor="#90000000"
+              IsVisible="{Binding IsBusy}"
+              InputTransparent="False"
+              VerticalOptions="FillAndExpand"
+              HorizontalOptions="FillAndExpand">
+            <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                <ActivityIndicator IsRunning="True" Color="{StaticResource Secondary}" WidthRequest="60" HeightRequest="60"/>
+                <Label Text="Verifying account details..." TextColor="White" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center"/>
+            </VerticalStackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

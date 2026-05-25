@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:JollibeeApp.ViewModels"
+             x:Class="JollibeeApp.Views.CheckoutPage"
+             x:DataType="vm:CheckoutViewModel"
+             BackgroundColor="{StaticResource Tertiary}"
+             NavigationPage.HasNavigationBar="False">
+
+    <Grid RowDefinitions="Auto, *">
+        <!-- Navigation Header -->
+        <Border Grid.Row="0"
+                StrokeThickness="0"
+                BackgroundColor="White"
+                Padding="15,10"
+                Shadow="{x:Null}">
+            <Grid ColumnDefinitions="40, *">
+                <Button Grid.Column="0"
+                        Text="⬅️"
+                        Command="{Binding GoBackCommand}"
+                        BackgroundColor="Transparent"
+                        TextColor="{StaticResource Gray900}"
+                        FontSize="18"
+                        Padding="0"/>
+                
+                <Label Grid.Column="1"
+                       Text="Checkout Details"
+                       TextColor="{StaticResource Gray900}"
+                       FontAttributes="Bold"
+                       FontSize="18"
+                       HorizontalOptions="Center"
+                       VerticalOptions="Center"
+                       Margin="-40,0,0,0"/>
+            </Grid>
+        </Border>
+
+        <!-- Form & Details Body -->
+        <Grid Grid.Row="1">
+            <ScrollView>
+                <VerticalStackLayout Spacing="20" Padding="15,15,15,30">
+                    
+                    <!-- Error Banner -->
+                    <Border StrokeShape="RoundRectangle 8"
+                            BackgroundColor="#FFEBEE"
+                            StrokeThickness="0"
+                            Padding="12"
+                            IsVisible="{Binding HasErrorMessage}"
+                            Margin="0,0,0,5">
+                        <Label Text="{Binding ErrorMessage}"
+                               TextColor="{StaticResource Primary}"
+                               FontSize="13"
+                               FontAttributes="Bold"
+                               HorizontalOptions="Center"
+                               HorizontalTextAlignment="Center"/>
+                    </Border>
+
+                    <!-- Contact & Address Card -->
+                    <Label Text="Delivery Information" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+                    
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray100}"
+                            BackgroundColor="White"
+                            Padding="15">
+                        <VerticalStackLayout Spacing="15">
+                            <!-- Name -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Recipient Name" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="1.5" Stroke="{StaticResource Gray300}" Padding="10,2">
+                                    <Entry Text="{Binding CustomerName}" Placeholder="Recipient's name" TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Phone -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Contact Mobile Number" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="1.5" Stroke="{StaticResource Gray300}" Padding="10,2">
+                                    <Entry Text="{Binding CustomerPhone}" Placeholder="e.g. +639171234567" Keyboard="Telephone" TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+
+                            <!-- Address -->
+                            <VerticalStackLayout Spacing="5">
+                                <Label Text="Delivery Destination Address" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource Gray600}"/>
+                                <Border StrokeShape="RoundRectangle 8" StrokeThickness="1.5" Stroke="{StaticResource Gray300}" Padding="10,2" HeightRequest="80">
+                                    <Editor Text="{Binding DeliveryAddress}" Placeholder="Enter full physical address, landmark, or house number" AutoSize="Disabled" TextColor="{StaticResource Gray900}"/>
+                                </Border>
+                            </VerticalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Summary Card -->
+                    <Label Text="Payment Summary" FontSize="16" FontAttributes="Bold" TextColor="{StaticResource Gray900}"/>
+
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray100}"
+                            BackgroundColor="White"
+                            Padding="15">
+                        <VerticalStackLayout Spacing="10">
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Grid.Column="0" Text="Subtotal Amount" TextColor="{StaticResource Gray600}" FontSize="13"/>
+                                <Label Grid.Column="1" Text="{Binding TotalPrice, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Gray900}" FontSize="13" FontAttributes="Bold"/>
+                            </Grid>
+                            
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Grid.Column="0" Text="Delivery Service Charge" TextColor="{StaticResource Gray600}" FontSize="13"/>
+                                <Label Grid.Column="1" Text="{Binding DeliveryFee, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Gray900}" FontSize="13" FontAttributes="Bold"/>
+                            </Grid>
+                            
+                            <BoxView Color="{StaticResource Gray100}" HeightRequest="1" Margin="0,2"/>
+
+                            <Grid ColumnDefinitions="*, Auto">
+                                <Label Grid.Column="0" Text="Grand Total Bill" TextColor="{StaticResource Gray900}" FontSize="15" FontAttributes="Bold"/>
+                                <Label Grid.Column="1" Text="{Binding GrandTotal, StringFormat='₱{0:0.00}'}" TextColor="{StaticResource Primary}" FontSize="17" FontAttributes="Bold"/>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- Payment Mode (Dummy Card) -->
+                    <Border StrokeShape="RoundRectangle 12"
+                            StrokeThickness="1"
+                            Stroke="{StaticResource Gray100}"
+                            BackgroundColor="White"
+                            Padding="15">
+                        <Grid ColumnDefinitions="Auto, *, Auto">
+                            <Label Grid.Column="0" Text="💵" FontSize="18" VerticalOptions="Center" Margin="0,0,10,0"/>
+                            <VerticalStackLayout Grid.Column="1" VerticalOptions="Center">
+                                <Label Text="Cash on Delivery (COD)" TextColor="{StaticResource Gray900}" FontSize="13" FontAttributes="Bold"/>
+                                <Label Text="Pay in cash upon food arrival" TextColor="{StaticResource Gray500}" FontSize="11"/>
+                            </VerticalStackLayout>
+                            <Label Grid.Column="2" Text="✅" TextColor="{StaticResource Secondary}" FontSize="14" VerticalOptions="Center"/>
+                        </Grid>
+                    </Border>
+
+                    <!-- Place Order Button -->
+                    <Button Text="Place Jolly Order"
+                            Command="{Binding PlaceOrderCommand}"
+                            BackgroundColor="{StaticResource Primary}"
+                            TextColor="White"
+                            FontAttributes="Bold"
+                            FontSize="16"
+                            HeightRequest="52"
+                            CornerRadius="26"
+                            Margin="0,10,0,0"/>
+
+                </VerticalStackLayout>
+            </ScrollView>
+
+            <!-- Loading overlay -->
+            <Grid BackgroundColor="#90000000"
+                  IsVisible="{Binding IsBusy}"
+                  InputTransparent="False">
+                <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center" Spacing="20">
+                    <ActivityIndicator IsRunning="True" Color="{StaticResource Secondary}" WidthRequest="60" HeightRequest="60"/>
+                    <Label Text="Placing order to kitchen..." TextColor="White" FontAttributes="Bold" FontSize="16" HorizontalOptions="Center"/>
+                </VerticalStackLayout>
+            </Grid>
+        </Grid>
+    </Grid>
+</ContentPage>
