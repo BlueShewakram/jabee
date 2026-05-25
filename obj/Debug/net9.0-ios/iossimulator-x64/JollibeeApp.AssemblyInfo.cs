@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("JollibeeApp")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0+fad1674b5820f77e3b38c7c902df3bed521ac778")]
 [assembly: System.Reflection.AssemblyProductAttribute("JollibeeApp")]
 [assembly: System.Reflection.AssemblyTitleAttribute("JollibeeApp")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
